@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>论文发表公司 · 制作资料总站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f0f2f5;
+            color: #1a1a2e;
+            line-height: 1.5;
+        }
+
+        .navbar {
+            background: #1a1a2e;
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #4cc9f0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #4cc9f0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #4cc9f0;
+            display: inline-block;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+
+        .badge-core {
+            background: #1a1a2e;
+            color: white;
+        }
+
+        .badge-parttime {
+            background: #e9ecef;
+            color: #6c757d;
+        }
+
+        .jobs-grid, .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .job-card, .tool-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.2rem;
+            border-left: 4px solid;
+            transition: 0.2s;
+        }
+
+        .job-card.core {
+            border-left-color: #1a1a2e;
+        }
+
+        .job-card.parttime {
+            border-left-color: #adb5bd;
+            background: #fefefe;
+        }
+
+        .tool-card {
+            border-left-color: #4cc9f0;
+        }
+
+        .job-title, .tool-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .job-urls, .tool-urls {
+            margin-top: 0.8rem;
+        }
+
+        .job-urls a, .tool-urls a {
+            display: block;
+            font-size: 0.85rem;
+            color: #4cc9f0;
+            margin: 6px 0;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .job-urls a:hover, .tool-urls a:hover {
+            text-decoration: underline;
+        }
+
+        .case-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .case-title {
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+        }
+
+        .case-meta {
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-bottom: 0.5rem;
+        }
+
+        .rules-search {
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        #searchInput {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        #jobFilter {
+            padding: 0.8rem;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .rules-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .rules-table th, .rules-table td {
+            border: 1px solid #dee2e6;
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .rules-table th {
+            background: #e9ecef;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #6c757d;
+            font-size: 0.8rem;
+            border-top: 1px solid #dee2e6;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">论文发表 · <span>制作资料总站</span></div>
+        <div class="nav-links">
+            <a href="#core">核心工种</a>
+            <a href="#cases">案例分享</a>
+            <a href="#rules">全部规则</a>
+            <a href="#tools">工具箱</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>📌 使用说明</h2>
+            <p>本网站汇总了论文发表公司所有制作规则、案例分享和常用工具，按工种和功能分类。</p>
+            <p>✅ <strong>核心工种</strong>（深色标识）：layout · cc · fc · xml · pdf · qc —— 日常必须查阅</p>
+            <p>🕐 <strong>兼职工种</strong>（浅色标识）：ppc · proof —— 按需查阅</p>
+            <p>🧰 <strong>工具箱</strong>：包含日常办公、AI辅助、符号排版等常用工具链接</p>
+            <p>🔍 使用 <strong>全部规则</strong> 页面的搜索框可快速定位规则。</p>
+        </div>
+
+        <!-- 核心工种 + 兼职工种 -->
+        <div class="card" id="core">
+            <h2>⚙️ 工种规则速查</h2>
+            <div class="jobs-grid" id="jobsGrid"></div>
+        </div>
+
+        <!-- 案例分享 -->
+        <div class="card" id="cases">
+            <h2>📂 Case Sharing · 按工种分类</h2>
+            <div id="caseList"></div>
+        </div>
+
+        <!-- 全部规则列表 -->
+        <div class="card" id="rules">
+            <h2>📜 全部规则列表</h2>
+            <div class="rules-search">
+                <input type="text" id="searchInput" placeholder="🔍 搜索规则标题、工种或关键词...">
+                <select id="jobFilter">
+                    <option value="all">全部工种</option>
+                    <option value="layout">layout</option><option value="cc">cc</option>
+                    <option value="fc">fc</option><option value="xml">xml</option>
+                    <option value="pdf">pdf</option><option value="qc">qc</option>
+                    <option value="ppc">ppc</option><option value="proof">proof</option>
+                </select>
+            </div>
+            <table class="rules-table" id="rulesTable">
+                <thead><tr><th>工种</th><th>稿件部分</th><th>规则标题/说明</th><th>网址</th><th>变动频率</th></tr></thead>
+                <tbody id="rulesTableBody"></tbody>
+            </table>
+        </div>
+
+        <!-- 新增工具箱板块 -->
+        <div class="card" id="tools">
+            <h2>🧰 工具箱 · 常用链接合集</h2>
+            <div class="tools-grid" id="toolsGrid"></div>
+        </div>
+
+        <div class="footer">
+            最后更新：2026年6月3日 | 维护：QC组 | 所有规则以对应网址为准
+        </div>
+    </div>
+
+    <script>
+        // ========== 规则数据（请替换为真实网址） ==========
+        const rulesData = [
+            { job: "layout", part: "前文", title: "layout-前文页边距规范", url: "https://example.com/layout-front", freq: "稳定" },
+            { job: "layout", part: "正文", title: "layout-正文行距规范", url: "https://example.com/layout-body", freq: "稳定" },
+            { job: "layout", part: "后文", title: "layout-后文参考文献格式", url: "https://example.com/layout-back", freq: "稳定" },
+            { job: "cc", part: "前文", title: "cc-前文作者核对清单", url: "https://example.com/cc-front", freq: "常变" },
+            { job: "cc", part: "正文", title: "cc-正文术语一致性", url: "https://example.com/cc-body", freq: "中" },
+            { job: "cc", part: "后文", title: "cc-后文致谢规范", url: "https://example.com/cc-back", freq: "稳定" },
+            { job: "fc", part: "前文", title: "fc-前文公式编号规则", url: "https://example.com/fc-front", freq: "稳定" },
+            { job: "fc", part: "正文", title: "fc-正文图表引用", url: "https://example.com/fc-body", freq: "稳定" },
+            { job: "xml", part: "正文", title: "xml-标签结构规范", url: "https://example.com/xml-body", freq: "中" },
+            { job: "pdf", part: "后文", title: "pdf-后文嵌入字体规范", url: "https://example.com/pdf-back", freq: "常变" },
+            { job: "qc", part: "全稿件", title: "qc-整体质量检查清单", url: "https://example.com/qc-all", freq: "稳定" },
+            { job: "ppc", part: "全稿件", title: "ppc-兼职生产检查要点", url: "https://example.com/ppc", freq: "低" },
+            { job: "proof", part: "全稿件", title: "proof-最终校对标准", url: "https://example.com/proof", freq: "稳定" }
+        ];
+
+        // ========== 案例数据（请替换为真实案例） ==========
+        const casesData = [
+            { job: "layout", title: "【案例】特殊版式页眉处理", summary: "某期刊要求页眉包含基金号，layout如何处理", url: "https://example.com/case-layout-1" },
+            { job: "pdf", title: "【案例】PDF嵌入字体丢失导致拒稿", summary: "解决方案及预防措施", url: "https://example.com/case-pdf-1" },
+            { job: "qc", title: "【案例】前文与正文页码连续性问题", summary: "QC环节如何快速定位", url: "https://example.com/case-qc-1" },
+            { job: "cc", title: "【案例】作者姓名拼写不一致", summary: "跨前文/正文/后文的统一修改流程", url: "https://example.com/case-cc-1" }
+        ];
+
+        // ========== 工具箱数据（根据您提供的网址整理） ==========
+        const toolsData = [
+            { category: "日常办公工具", name: "Layout Deck & Tex Deck 下载地址", url: "https://redmine.mdpi.cn/projects/production-editing/wiki/User_Guide" },
+            { category: "日常办公工具", name: "Word Template & Logo for Journals 下载", url: "https://redmine.mdpi.cn/issues/3079772" },
+            { category: "日常办公工具", name: "LaTeX 模版下载", url: "https://www.mdpi.com/authors/latex" },
+            { category: "日常办公工具", name: "发日报", url: "https://redmine.mdpi.cn/production_attendances/report" },
+            { category: "日常办公工具", name: "送英修过滤器", url: "https://redmine.mdpi.cn/projects/production-editing/issues?utf8=%E2%9C%93&set_filter=1&f%5B%5D=status_id&op%5Bstatus_id%5D=%3D&v%5Bstatus_id%5D%5B%5D=4&v%5Bstatus_id%5D%5B%5D=44&v%5Bstatus_id%5D%5B%5D=110&v%5Bstatus_id%5D%5B%5D=45&f%5B%5D=cf_38&op%5Bcf_38%5D=%3D&v%5Bcf_38%5D%5B%5D=me&f%5B%5D=tracker_id&op%5Btracker_id%5D=%3D&v%5Btracker_id%5D%5B%5D=27&v%5Btracker_id%5D%5B%5D=28&f%5B%5D=updated_on&op%5Bupdated_on%5D=%3E%3Ct-&v%5Bupdated_on%5D%5B%5D=10&f%5B%5D=&c%5B%5D=tracker&c%5B%5D=subject&c%5B%5D=status&c%5B%5D=assigned_to&c%5B%5D=cf_38&c%5B%5D=cf_68&c%5B%5D=cf_48&c%5B%5D=feedback_at&c%5B%5D=english_done_at&group_by=assigned_to" },
+            { category: "日常办公工具", name: "HRMS 请假界面", url: "https://i.mdpi.cn/team/holiday/new" },
+            { category: "日常办公工具", name: "Scilit 参考文献格式化器", url: "https://www.scilit.net/references-formatter/text/" },
+            { category: "日常办公工具", name: "Redmine 工作量查询系统", url: "https://redmine.mdpi.cn/workload_certification2" },
+            { category: "日常办公工具", name: "Redmine 工作量自查", url: "https://redmine.mdpi.cn/workload?utf8=%E2%9C%93&q%5Buser_id%5D=2690&q%5Bfrom%5D=2021-06-01&q%5Bto%5D=2021-06-03&submit=submit" },
+            { category: "日常办公工具", name: "考试界面", url: "https://i.mdpi.cn/team/training/study_profile/exams" },
+            { category: "日常办公工具", name: "Redmine Checklist", url: "https://redmine.mdpi.cn/projects/xml-susy-auto/new_checklists" },
+            { category: "日常办公工具", name: "HRMS Notepad++ 介绍", url: "https://i.mdpi.cn/team/training/manual/chapter/1518#mcetoc_1futdh5glqu" },
+            { category: "日常办公工具", name: "BBS QA", url: "https://i.mdpi.cn/team/production_post/list" },
+            { category: "日常办公工具", name: "Merrin", url: "https://merrin.mdpi.cn/" },
+            { category: "对比工具", name: "Compare 网站 (文本)", url: "https://countwordsfree.com/comparetexts" },
+            { category: "对比工具", name: "Compare 网站 (文件)", url: "https://www.draftable.com/compare" },
+            { category: "AI辅助工具", name: "DeepSeek", url: "https://chat.deepseek.com/" },
+            { category: "AI辅助工具", name: "ChatGPT", url: "https://chatgpt.com" },
+            { category: "符号与排版辅助", name: "画符号 (PDF 难以找到的代码)", url: "https://detexify.kirelabs.org/classify.html" },
+            { category: "符号与排版辅助", name: "查符号网站", url: "https://cn.piliapp.com/symbol/" }
+        ];
+
+        const coreJobs = ["layout", "cc", "fc", "xml", "pdf", "qc"];
+        const parttimeJobs = ["ppc", "proof"];
+        const allJobs = [...coreJobs, ...parttimeJobs];
+
+        function renderJobs() {
+            const container = document.getElementById("jobsGrid");
+            if (!container) return;
+            let html = "";
+            for (let job of coreJobs) {
+                const jobRules = rulesData.filter(r => r.job === job);
+                html += `<div class="job-card core">
+                            <div class="job-title">${job.toUpperCase()} <span class="badge badge-core">核心</span></div>
+                            <div class="job-urls">`;
+                for (let rule of jobRules) {
+                    html += `<a href="${rule.url}" target="_blank">📄 ${rule.title}（${rule.part}）</a>`;
+                }
+                html += `</div></div>`;
+            }
+            html += `<div class="job-card parttime">
+                        <div class="job-title">兼职辅助 <span class="badge badge-parttime">ppc + proof</span></div>
+                        <div class="job-urls">`;
+            for (let job of parttimeJobs) {
+                const jobRules = rulesData.filter(r => r.job === job);
+                html += `<strong>${job.toUpperCase()}</strong>`;
+                for (let rule of jobRules) {
+                    html += `<a href="${rule.url}" target="_blank">📄 ${rule.title}（${rule.part}）</a>`;
+                }
+            }
+            html += `</div></div>`;
+            container.innerHTML = html;
+        }
+
+        function renderCases() {
+            const container = document.getElementById("caseList");
+            if (!container) return;
+            let html = `<div class="jobs-grid">`;
+            for (let job of allJobs) {
+                const jobCases = casesData.filter(c => c.job === job);
+                if (jobCases.length === 0) continue;
+                html += `<div class="job-card ${coreJobs.includes(job) ? 'core' : 'parttime'}">
+                            <div class="job-title">${job.toUpperCase()}</div>`;
+                for (let c of jobCases) {
+                    html += `<div class="case-item">
+                                <div class="case-title">📌 ${c.title}</div>
+                                <div class="case-meta">${c.summary}</div>
+                                <a href="${c.url}" target="_blank">查看详情 →</a>
+                            </div>`;
+                }
+                html += `</div>`;
+            }
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        function renderRulesTable(filterText = "", filterJob = "all") {
+            const tbody = document.getElementById("rulesTableBody");
+            if (!tbody) return;
+            let filtered = [...rulesData];
+            if (filterJob !== "all") filtered = filtered.filter(r => r.job === filterJob);
+            if (filterText.trim() !== "") {
+                const kw = filterText.trim().toLowerCase();
+                filtered = filtered.filter(r => r.title.toLowerCase().includes(kw) || r.job.includes(kw));
+            }
+            let html = "";
+            for (let r of filtered) {
+                html += `<tr>
+                            <td>${r.job}</td>
+                            <td>${r.part}</td>
+                            <td>${r.title}</td>
+                            <td><a href="${r.url}" target="_blank">${r.url}</a></td>
+                            <td>${r.freq}</td>
+                          </tr>`;
+            }
+            if (filtered.length === 0) html = `<tr><td colspan="5" style="text-align:center">暂无匹配规则</td></tr>`;
+            tbody.innerHTML = html;
+        }
+
+        function renderTools() {
+            const container = document.getElementById("toolsGrid");
+            if (!container) return;
+            // 按分类分组
+            const grouped = {};
+            toolsData.forEach(tool => {
+                if (!grouped[tool.category]) grouped[tool.category] = [];
+                grouped[tool.category].push(tool);
+            });
+            let html = "";
+            for (const [category, tools] of Object.entries(grouped)) {
+                html += `<div class="tool-card">
+                            <div class="tool-title">📁 ${category}</div>
+                            <div class="tool-urls">`;
+                for (const tool of tools) {
+                    html += `<a href="${tool.url}" target="_blank">🔧 ${tool.name}</a>`;
+                }
+                html += `</div></div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderJobs();
+            renderCases();
+            renderRulesTable();
+            renderTools();
+            const search = document.getElementById("searchInput");
+            const filter = document.getElementById("jobFilter");
+            if (search && filter) {
+                const update = () => renderRulesTable(search.value, filter.value);
+                search.addEventListener("input", update);
+                filter.addEventListener("change", update);
+            }
+        });
+    </script>
+</body>
+</html>
